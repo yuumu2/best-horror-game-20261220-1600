@@ -1,11 +1,11 @@
 import {green,bone,residue,fade} from './constants.js'
 export function hud(c,g,hw,hh){
- const p=g.p
+ const {p}=g
  function label(s,x,y,size,color=bone,align='left'){
   c.font='bold '+size+'px monospace';c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y)
  }
  function plate(x,y,w,h){
-  c.fillStyle='rgba(3,9,9,.93)';c.fillRect(x,y,w,h)
+  c.fillStyle='#030909ed';c.fillRect(x,y,w,h)
   c.strokeStyle='#355146';c.lineWidth=2;c.strokeRect(x,y,w,h)
  }
  const mid=(s,y,size,color)=>label(s,640,y,size,color,'center')
@@ -25,8 +25,8 @@ export function hud(c,g,hw,hh){
  }
  if(g.mode!=='play'){
   const dead=g.mode==='death'
-  const scrim=c.createLinearGradient(0,0,675,0)
-  scrim.addColorStop(0,'#010405fa');scrim.addColorStop(.68,'#010405ea');scrim.addColorStop(1,'#01040500')
+  const scrim=c.createLinearGradient(0,0,710,0)
+  scrim.addColorStop(0,'#010405fa');scrim.addColorStop(.77,'#010405ee');scrim.addColorStop(1,'#01040500')
   c.fillStyle=dead?scrim:'#02060566';c.fillRect(640-2*hw,400-2*hh,4*hw,4*hh)
   label(dead?'TAKEN IN THE DARK':'YOU KEPT THE LIGHT',53,234,dead?56:69)
   label(dead?'— THE LIGHT FAILED':'— SHIFT OVER',56,292,36,green)
@@ -43,7 +43,8 @@ export function hud(c,g,hw,hh){
  }
  if(g.cue>0)mid(g.stage===2?'IT READS THE GLOW':'IT DRINKS THE LIGHT',144,46,green)
  if(g.hint){plate(399,596,482,57);mid(g.hint,634,28)}
- if(g.crank){c.fillStyle=green;c.fillRect(400,648,240*g.crank,6)}
+ if(g.crank)rectProgress()
+ function rectProgress(){c.fillStyle=green;c.fillRect(400,648,240*g.crank,6)}
  plate(26,681,1228,95)
  label('LAMP '+Math.ceil(p.b)+'%'+(p.on?'':' [OFF]'),51,725,33)
  c.fillStyle=p.on?residue:'#101e19';c.fillRect(52,742,317,13)
@@ -51,7 +52,7 @@ export function hud(c,g,hw,hh){
  label('INTEGRITY',430,740,32)
  c.fillStyle=green
  for(let i=0;i<3;i++){
-  c.globalAlpha=p.hurt&&i>=p.hp?.5+.45*Math.sin(g.time*40):1
+  c.globalAlpha=p.hurt&&i>=p.hp ? .5+.45*Math.sin(g.time*40) : 1
   c.strokeStyle=green;c.lineWidth=4;c.strokeRect(631+i*45,712,29,29)
   if(i<p.hp)c.fillRect(631+i*45,712,29,29)
  }
