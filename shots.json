@@ -1,0 +1,6 @@
+[
+ {"name":"1-cover.jpg","query":"?scene=explore"},
+ {"name":"2-corner.jpg","query":"?scene=corner"},
+ {"name":"3-snuff.jpg","query":"?scene=snuff"},
+ {"name":"4-death.jpg","query":"?scene=death"}
+]
